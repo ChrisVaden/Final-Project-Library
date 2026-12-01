@@ -1,23 +1,51 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Babel's Book Search</title>
-  <style>
-    body { font-family: sans-serif; max-width: 500px; margin: 40px auto; padding: 0 20px; text-align: center; }
-    form { display: flex; gap: 8px; justify-content: center; }
-    input, button { padding: 8px 12px; font-size: 16px; }
-    input { flex: 1; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Babel's Book Search</title>
+    <link rel="stylesheet" href="babel.css">
 </head>
 <body>
 
-  <h1>Babel's Book Search</h1>
+    <h1>Babel's Book Search</h1>
 
-  <form action="/search" method="GET">
-    <input type="text" name="q" placeholder="Search by title, author, or ISBN..." required>
-    <button type="submit">Search</button>
-  </form>
+    <!-- Search Form -->
+    <form class="search-form" action="/" method="GET">
+        <input type="text" name="q" placeholder="Search by author, title, genre, or publisher..." required>
+        <button type="submit">Search!</button>
+    </form>
+
+    <h2>Results</h2>
+        <hr>
+
+        {% if results %}
+            {% for book in results %}
+                 <div class="result-card">
+                     <p><strong>Author:</strong> {{ book.get('Author') or book.get('author') }}</p>
+                     <p><strong>Title:</strong> {{ book.get('Title') or book.get('title') }}</p>
+                     <p><strong>Genre:</strong> {{ book.get('Genre') or book.get('genre') }}</p>
+                     <p><strong>Publisher:</strong> {{ book.get('Publisher') or book.get('publisher') }}</p>
+                        <p><strong>Height:</strong> {{ book.get('Height') or book.get('height') }}</p>
+                     </div>
+              {% endfor %}
+         {% elif query %}
+    <div class="no-results">
+        <p>No books found matching "{{ query }}".</p>
+    </div>
+        {% endif %}
+
+    <!-- Add Book Section -->
+    <div class="add-section">
+        <h3>Add a New Book</h3>
+        <form class="add-form" action="/add" method="POST">
+            <input type="text" name="author" placeholder="Author Name (e.g. Stephen Hawking)" required>
+            <input type="text" name="title" placeholder="Book Title" required>
+            <input type="text" name="genre" placeholder="Genre" required>
+            <input type="text" name="publisher" placeholder="Publisher" required>
+            <button type="submit">Add Book</button>
+        </form>
+    </div>
 
 </body>
 </html>
