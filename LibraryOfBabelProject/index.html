@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Babel's Book Search</title>
+    <link rel="stylesheet" href="babel.css">
+</head>
+<body>
+
+    <h1>Babel's Book Search</h1>
+
+    <!-- Search Form -->
+    <form class="search-form" action="/" method="GET">
+        <input type="text" name="q" placeholder="Search by author, title, genre, or publisher..." required>
+        <button type="submit">Search!</button>
+    </form>
+
+    <h2>Results</h2>
+          <hr>
+
+    {% if results %}
+        {% for book in results %}
+            <div class="book-card">
+                <p><strong>Author:</strong> {{ book.get('Author') or book.get('author') }}</p>
+                <p><strong>Title:</strong> {{ book.get('Title') or book.get('title') }}</p>
+                <p><strong>Genre:</strong> {{ book.get('Genre') or book.get('genre') }}</p>
+                <p><strong>Publisher:</strong> {{ book.get('Publisher') or book.get('publisher') }}</p>
+                <p><strong>Height:</strong> {{ book.get('Height') or book.get('height') }}</p>
+
+                {% if book.wiki %}
+                    <div class="wiki-box">
+                        {% if book.wiki.thumbnail %}
+                            <img src="{{ book.wiki.thumbnail }}" alt="{{ book.wiki.title }}">
+                        {% endif %}
+                        <div>
+                            <p><strong>Wikipedia: {{ book.wiki.title }}</strong></p>
+                            <p>{{ book.wiki.extract }}</p>
+                            <p><a href="{{ book.wiki.url }}" target="_blank">Read the full Wikipedia page &rarr;</a></p>
+                        </div>
+                    </div>
+                {% else %}
+                    <p><a href="{{ book.wiki_search }}" target="_blank">Search Wikipedia for this book &rarr;</a></p>
+                {% endif %}
+            </div>
+        {% endfor %}
+    {% elif query %}
+        <div class="no-results">
+            <p>No books found matching "{{ query }}".</p>
+        </div>
+    {% endif %}
+
+
+      <!-- Add Book Section -->
+    <div class="add-section">
+        <h3>Add a New Book</h3>
+        <form class="add-form" action="/add" method="POST">
+            <input type="text" name="author" placeholder="Author Name (e.g. Stephen Hawking)" required>
+            <input type="text" name="title" placeholder="Book Title" required>
+            <input type="text" name="genre" placeholder="Genre" required>
+            <input type="text" name="publisher" placeholder="Publisher" required>
+            <button type="submit">Add Book</button>
+        </form>
+    </div>
+
+</body>
+</html>
+
+<!-- # python app.py USE THAT WHEN TESTING -->
