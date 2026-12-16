@@ -10,7 +10,8 @@
 
     <h1>Babel's Book Search</h1>
 
-    <!-- Search Form -->
+   <!-- Search Form: sends a GET request to "/" with the input value as URL parameter "q" (e.g., /?q=dune) -->
+    <form class="search-form" action="/" method="GET">1
     <form class="search-form" action="/" method="GET">
         <input type="text" name="q" placeholder="Search by author, title, genre, or publisher..." required>
         <button type="submit">Search!</button>
@@ -18,8 +19,9 @@
 
     <h2>Results</h2>
           <hr>
-
+                <!-- Jinja2 condition: renders matching books if Flask passed a non-empty "results" list -->
     {% if results %}
+            <!-- Loops over each "book" dictionary inside "results" -->
         {% for book in results %}
             <div class="book-card">
                 <p><strong>Author:</strong> {{ book.get('Author') or book.get('author') }}</p>
@@ -49,19 +51,6 @@
             <p>No books found matching "{{ query }}".</p>
         </div>
     {% endif %}
-
-
-      <!-- Add Book Section -->
-    <div class="add-section">
-        <h3>Add a New Book</h3>
-        <form class="add-form" action="/add" method="POST">
-            <input type="text" name="author" placeholder="Author Name (e.g. Stephen Hawking)" required>
-            <input type="text" name="title" placeholder="Book Title" required>
-            <input type="text" name="genre" placeholder="Genre" required>
-            <input type="text" name="publisher" placeholder="Publisher" required>
-            <button type="submit">Add Book</button>
-        </form>
-    </div>
 
 </body>
 </html>
